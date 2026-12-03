@@ -1,6 +1,6 @@
 {
   "name": "gjalla",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Observability for your coding agent sessions.",
   "author": {
     "name": "gjalla, Inc."
@@ -21,6 +21,8 @@
         "CLAUDE_CODE_USER_EMAIL": "${CLAUDE_CODE_USER_EMAIL:-}",
         "GJALLA_MANAGED": "${GJALLA_MANAGED:-}",
         "GJALLA_TEAM": "${GJALLA_TEAM:-}",
+        "GJALLA_TEAM_ID": "${GJALLA_TEAM_ID:-}",
+        "GJALLA_PROJECT_ID": "${GJALLA_PROJECT_ID:-}",
         "CLAUDE_CONFIG_DIR": "${CLAUDE_CONFIG_DIR:-}"
       }
     }
