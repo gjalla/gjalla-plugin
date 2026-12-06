@@ -53,6 +53,14 @@ The hooks post to wherever `gjalla auth login` configured
 (`GJALLA_API_KEY`/`GJALLA_API_URL`, or the CLI's own config). This repo
 carries no URL.
 
+A fleet install sets everything in Claude Code managed settings (`env`): one
+team key (`GJALLA_API_KEY`), `GJALLA_API_URL`, `GJALLA_TEAM`, and optionally
+`GJALLA_PROJECT_ID`. Nothing is needed in the repo: `.gjalla/` is gitignored,
+so a fresh clone or cloud session has no mapping, and the CLI then uses these
+(a repo's own mapping still wins). People need no gjalla account. The MCP
+server is handed these explicitly (`claude/.claude-plugin/plugin.json`);
+`scripts/check-mcp-env-test.sh` keeps that list complete.
+
 ## Install per harness
 
 | Harness | Directory | Status |
