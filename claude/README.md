@@ -1,7 +1,7 @@
 # gjalla (Claude Code)
 
 Observability for your coding agent sessions. Install this plugin and
-session/commit telemetry starts flowing to gjalla cloud automatically —
+session telemetry starts flowing to gjalla cloud automatically —
 no manual instrumentation, no commands to run.
 
 ## What it collects
@@ -15,12 +15,6 @@ error classes, commits, with the attestation the agent writes for them
 (task type, summary), compactions, interrupts, subagent boundaries) to
 wherever `gjalla auth login` configured. See the [root README](../README.md)
 for exactly what is and isn't sent.
-
-The commit-capture hook is an `sh -c` wrapper that ignores anything but a
-successful `git commit`, records HEAD for the session, and prints a nudge
-to write the attestation when there is none. A user who also ran
-`gjalla setup hooks` has the same row at user level; the CLI records a
-commit once, so both may be installed.
 
 ## Setup
 
@@ -40,7 +34,7 @@ breaks a session.
 
 A self-hosted server serves this plugin per install, with a
 `gjalla-install.json` at the plugin root. The server's `install.sh` is its
-only writer; the schema is in the self-host spec (W8). The file is the trust
+only writer. The file is the trust
 anchor: nothing in the environment can change where the CLI comes from or
 which binary is accepted.
 
@@ -80,8 +74,7 @@ installed it starts nothing.
   `~/.local/bin` for new login shells once it exists.
 - The last result is in `~/.gjalla/cli-install.log`.
 - The binary unpacks itself once per version under the user cache dir; old
-  versions' unpack dirs are not removed yet (the CLI will clean them up later,
-  keeping the current and previous versions).
+  versions' unpack dirs are not removed.
 
 ### Remote MCP instead of a local `gjalla mcp serve`
 
@@ -106,8 +99,7 @@ managed-settings `env` block (`GJALLA_API_KEY`) the per-install
 The server's `install.sh` writes this entry in place of the default stdio
 one; the default in this repo stays `gjalla mcp serve`.
 
-- `X-Gjalla-Person` is read by the server once W5a (am-i-doing-it PR #632)
-  merges; until then it is ignored.
+- `X-Gjalla-Person` carries `CLAUDE_CODE_USER_EMAIL` as the person's identity.
 - Pilot limitation: with remote MCP, a person without `CLAUDE_CODE_USER_EMAIL`
   has no identity on MCP calls. The `GJALLA_MANAGED` fallback (`.claude.json`)
   runs only in the local CLI, and the server treats the empty header as
@@ -119,9 +111,8 @@ one; the default in this repo stays `gjalla mcp serve`.
 ### Native Windows needs Git for Windows
 
 Claude Code runs `command` hooks through Git Bash on Windows (PowerShell only
-when Git Bash isn't installed). Every row here, and the commit-capture row's
-`sh -c` wrapper, and the CLI installer run `sh`, so native Windows needs Git
-for Windows, which ships both. Without it the hooks don't run (they never
+when Git Bash isn't installed). Every hook here and the CLI installer run
+`sh`, so native Windows needs Git for Windows, which ships both. Without it the hooks don't run (they never
 block a session).
 
 ## Cloud sessions (Claude Code on the web, Cowork)

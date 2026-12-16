@@ -50,8 +50,10 @@ has its own `gjalla` entry in `.mcp.json`. Codex's plugin does not
 register it yet -- see `codex/README.md`.
 
 The hooks post to wherever `gjalla auth login` configured
-(`GJALLA_API_KEY`/`GJALLA_API_URL`, or the CLI's own config). This repo
-carries no URL.
+(`GJALLA_API_KEY`/`GJALLA_API_URL`, or the CLI's own config). The only
+default host in this repo is `https://gjalla.io` in `claude/hooks/gjalla.sh`,
+used solely by the cloud-session `plugin-status.json` probe when no host is
+configured.
 
 A fleet install sets everything in Claude Code managed settings (`env`): one
 team key (`GJALLA_API_KEY`), `GJALLA_API_URL`, `GJALLA_TEAM`, and optionally
