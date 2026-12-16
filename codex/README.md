@@ -9,13 +9,9 @@ tool result sizes and error classes, commits, with the attestation the
 agent writes for them (task type, summary), compactions, interrupts,
 subagent boundaries.
 
-The commit-capture hook is an `sh -c` wrapper that ignores anything but a
-successful `git commit`, records HEAD for the session, and prints a nudge
-to write the attestation when there is none. Codex matches shell calls as
-`Bash` and sends the command in `tool_input.command`, the same shape as
-Claude Code (Codex hooks docs, `learn.chatgpt.com/docs/hooks`). A user who
-also ran `gjalla setup hooks` has the same row at user level; the CLI
-records a commit once, so both may be installed.
+The hooks are `SessionStart`, `Stop` (async) and `SessionEnd`, plus three
+`PreToolUse` rows matching `^Bash$` that run `gjalla rules context`
+(before `git commit`, before `git push`, and for every Bash command).
 
 ## MCP server
 
@@ -45,5 +41,4 @@ If a session isn't showing up in gjalla, check `/hooks` first.
 
 ## Harness tagging
 
-Codex sessions are tagged and parsed correctly via `--harness codex-cli`
-(gjalla-precommit B7.3).
+Codex sessions are tagged and parsed correctly via `--harness codex-cli`.
