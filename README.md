@@ -1,5 +1,7 @@
 # gjalla plugin
 
+Architecture: see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Observability and agent capabilities for agentic engineering, in one
 install: session/commit telemetry, memory (rules, skills, the gjalla MCP
 server) and guardrails (commit gate context, enforcement) all ship in this
