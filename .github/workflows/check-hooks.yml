@@ -3,11 +3,14 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   check-hooks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: shellcheck -S warning $(git ls-files '*.sh')
       - run: scripts/check-hooks-test.sh
       # The cloud-session probe's host selection (claude/hooks/gjalla.sh).
       - run: bash scripts/probe-host-test.sh
@@ -24,6 +27,6 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: bash scripts/install-cli-test.sh
         shell: bash
