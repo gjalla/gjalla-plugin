@@ -30,7 +30,7 @@ flowchart LR
 
 ## Boundaries
 - The plugin sends no data to the server; the CLI does, to wherever `gjalla auth login` or `GJALLA_API_URL` points. The plugin's only network call is a reachability probe in `claude/hooks/gjalla.sh` (`README.md`).
-- A hook must never block or fail the agent: every failure in `hooks/gjalla.sh` exits 0 except gjalla's own exit status.
+- A hook must never block or fail the agent. Claude Code hooks run through `hooks/gjalla.sh`, where every failure exits 0 except gjalla's own exit status. Codex and Cursor hook commands start with a `command -v gjalla` check that exits 0 when the CLI is missing, then `exec` it. `scripts/check-hooks.sh` runs every command to check this.
 - The three collector commands must be identical in `claude/`, `codex/`, `cursor/` `hooks.json`; `scripts/check-hooks.sh` enforces it in CI.
 - Every variable the MCP server needs must be listed in `claude/.claude-plugin/plugin.json` `env`; `scripts/check-mcp-env-test.sh` fails on a gap.
 - Capabilities (transcripts, memory, guardrails) are team-level switches read at run time, not per-install choices (`README.md`).

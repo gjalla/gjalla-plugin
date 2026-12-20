@@ -4,8 +4,12 @@ Observability for your coding agent sessions. Three hooks (`sessionStart`,
 `stop`, `sessionEnd`), all shelling out to the `gjalla` CLI; see the
 [hooks table in the root README](../README.md#the-hooks).
 
-The CLI is the collector — see the [root README](../README.md) for exactly
-what is and isn't sent.
+The CLI is the collector. For what it reads, uploads and does not upload, see
+[What is sent to gjalla cloud](../README.md#what-is-sent-to-gjalla-cloud):
+for Cursor, nothing yet.
+
+Each hook command first checks that `gjalla` is on `PATH` and exits 0 with no
+output if it is not.
 
 ## Setup
 

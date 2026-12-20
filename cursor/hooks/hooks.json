@@ -3,19 +3,19 @@
   "hooks": {
     "sessionStart": [
       {
-        "command": "gjalla hook session-start --harness cursor",
+        "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; exec gjalla hook session-start --harness cursor'",
         "timeout": 3
       }
     ],
     "stop": [
       {
-        "command": "gjalla hook turn-end --harness cursor",
+        "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; exec gjalla hook turn-end --harness cursor'",
         "timeout": 5
       }
     ],
     "sessionEnd": [
       {
-        "command": "gjalla hook session-end --harness cursor",
+        "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; exec gjalla hook session-end --harness cursor'",
         "timeout": 3
       }
     ]
