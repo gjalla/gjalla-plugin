@@ -5,13 +5,13 @@
     "email": "hello@gjalla.io"
   },
   "metadata": {
-    "description": "Observability for your coding agent sessions."
+    "description": "Observability, insights, optimization for your agent fleets."
   },
   "plugins": [
     {
       "name": "gjalla",
       "source": "./claude",
-      "description": "Observability for your coding agent sessions. Session and commit telemetry, synced to gjalla cloud automatically.",
+      "description": "Observability, insights, optimization for your agent fleets. Session and commit telemetry, synced to gjalla cloud automatically.",
       "author": {
         "name": "gjalla, Inc."
       },

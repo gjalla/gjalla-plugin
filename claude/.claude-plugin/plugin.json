@@ -1,7 +1,7 @@
 {
   "name": "gjalla",
-  "version": "0.1.2",
-  "description": "Observability for your coding agent sessions.",
+  "version": "0.1.3",
+  "description": "Observability, insights, optimization for your agent fleets.",
   "author": {
     "name": "gjalla, Inc."
   },
