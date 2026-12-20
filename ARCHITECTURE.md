@@ -1,19 +1,6 @@
 # Architecture
 
-## Where this repo sits
-```mermaid
-flowchart LR
-  plugin["Plugin<br/>gjalla-plugin"] --> cli["CLI / Precommit<br/>gjalla-cli"]
-  cli --> web["Web / API<br/>web-service"]
-  sdk["Observe SDK<br/>observe"] --> web
-  web --> aas["Analysis Service<br/>agentic-analysis-service"]
-  web --> pg[("Postgres")]
-  aas --> pg
-  infra["Infrastructure<br/>infrastructure"] -. deploys .-> web
-  infra -. deploys .-> aas
-  classDef here fill:#dbeafe,stroke:#2563eb,stroke-width:2px
-  class plugin here
-```
+The plugin wires agent harness hooks and the MCP server to the `gjalla` CLI, which does all collection and talks to the gjalla API.
 
 ## Modules
 | Path | Owns | Talks to |
