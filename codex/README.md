@@ -3,11 +3,14 @@
 Observability for your coding agent sessions. The hooks all shell out to
 the `gjalla` CLI; see the [hooks table in the root README](../README.md#the-hooks).
 
-The CLI is the collector — see the [root README](../README.md) for exactly
-what is and isn't sent: user and assistant text, tool names and inputs,
-tool result sizes and error classes, commits, with the attestation the
-agent writes for them (task type, summary), compactions, interrupts,
-subagent boundaries.
+The CLI is the collector. For what it reads, uploads and does not upload at
+each hook, see
+[What is sent to gjalla cloud](../README.md#what-is-sent-to-gjalla-cloud).
+Differences for Codex: no context makeup is sent, no signed-in email or
+account ID is sent, and the ChatGPT account ID is sent instead.
+
+Each hook command first checks that `gjalla` is on `PATH` and exits 0 with no
+output if it is not, so an install without the CLI never shows a hook failure.
 
 The hooks are `SessionStart`, `Stop` (async) and `SessionEnd`, plus three
 `PreToolUse` rows matching `^Bash$` that run `gjalla rules context`

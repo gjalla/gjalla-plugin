@@ -76,12 +76,24 @@ rm "$tmp/tree/claude/hooks/gjalla.sh"
 expect fail "claude wrapper script missing"
 
 fresh
-perl -pi -e 's/"command": "gjalla hook session-end --harness cursor"/"command": "gjalla hook session-end --harness cursor", "x": "gjalla attest add --from-hook --agent cursor"/' "$tmp/tree/cursor/hooks/hooks.json"
+perl -pi -e 's/(hook session-end --harness cursor\x27")/$1, "x": "gjalla attest add --from-hook --agent cursor"/' "$tmp/tree/cursor/hooks/hooks.json"
 expect fail "cursor carrying a commit-capture row"
 
 fresh
 perl -pi -e 's/gjalla hook turn-end --harness cursor/gjalla hook turn-ended --harness cursor/' "$tmp/tree/cursor/hooks/hooks.json"
 expect fail "cursor collector command renamed"
+
+fresh
+perl -pi -e 's/sh -c \x27command -v gjalla >\/dev\/null 2>&1 \|\| \{ cat >\/dev\/null; exit 0; \}; exec (gjalla hook session-start --harness cursor)\x27/$1/' "$tmp/tree/cursor/hooks/hooks.json"
+expect fail "cursor row calling gjalla without the missing-CLI guard"
+
+fresh
+perl -pi -e 's/exec (gjalla hook turn-end --harness codex-cli)\x27/$1; exit 0\x27/' "$tmp/tree/codex/hooks/hooks.json"
+expect fail "codex row that swallows gjalla's exit status"
+
+fresh
+perl -pi -e 's/command -v gjalla >\/dev\/null 2>&1 \|\| \{ cat >\/dev\/null; exit 0; \}; (exec gjalla hook session-end --harness codex-cli)/command -v gjalla >\/dev\/null 2>&1 || { cat >\/dev\/null; exit 7; }; $1/' "$tmp/tree/codex/hooks/hooks.json"
+expect fail "codex row that fails when gjalla is missing"
 
 fresh
 rm "$tmp/tree/codex/hooks/hooks.json"

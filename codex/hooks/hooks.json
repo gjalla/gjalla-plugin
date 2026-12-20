@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "gjalla hook session-start --harness codex-cli",
+            "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; exec gjalla hook session-start --harness codex-cli'",
             "timeout": 3
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "gjalla hook turn-end --harness codex-cli",
+            "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; exec gjalla hook turn-end --harness codex-cli'",
             "async": true
           }
         ]
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "gjalla hook session-end --harness codex-cli",
+            "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; exec gjalla hook session-end --harness codex-cli'",
             "timeout": 3
           }
         ]
@@ -40,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "GJALLA_FROM_PLUGIN=1 gjalla rules context --phase pre_commit --event PreToolUse --agent codex-cli",
+            "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; GJALLA_FROM_PLUGIN=1 exec gjalla rules context --phase pre_commit --event PreToolUse --agent codex-cli'",
             "timeout": 5
           }
         ]
@@ -50,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "GJALLA_FROM_PLUGIN=1 gjalla rules context --phase pre_push --event PreToolUse --agent codex-cli",
+            "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; GJALLA_FROM_PLUGIN=1 exec gjalla rules context --phase pre_push --event PreToolUse --agent codex-cli'",
             "timeout": 5
           }
         ]
@@ -60,7 +60,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "GJALLA_FROM_PLUGIN=1 gjalla rules context --event PreToolUse --agent codex-cli",
+            "command": "sh -c 'command -v gjalla >/dev/null 2>&1 || { cat >/dev/null; exit 0; }; GJALLA_FROM_PLUGIN=1 exec gjalla rules context --event PreToolUse --agent codex-cli'",
             "timeout": 5
           }
         ]
