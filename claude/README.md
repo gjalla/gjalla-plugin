@@ -95,13 +95,13 @@ The server's `install.sh` writes this entry in place of the default stdio
 one; the default in this repo stays `gjalla mcp serve`.
 
 - `X-Gjalla-Person` carries `CLAUDE_CODE_USER_EMAIL` as the person's identity.
-- Pilot limitation: with remote MCP, a person without `CLAUDE_CODE_USER_EMAIL`
+- Current limitation: with remote MCP, a person without `CLAUDE_CODE_USER_EMAIL`
   has no identity on MCP calls. The `GJALLA_MANAGED` fallback (`.claude.json`)
   runs only in the local CLI, and the server treats the empty header as
   absent.
 - The Claude Code docs don't say in so many words that managed `env` reaches
-  this expansion. The canary checks both that the MCP server connects and
-  that MCP calls carry the person's identity.
+  this expansion. After a managed install, check both that the MCP server
+  connects and that MCP calls carry the person's identity.
 
 ### Native Windows needs Git for Windows
 
@@ -114,12 +114,13 @@ block a session).
 
 The container starts without the CLI or a login. The wrapper handles the CLI:
 in a cloud session (`CLAUDE_CODE_REMOTE=true`), `SessionStart` installs it
-with `uv tool install gjalla` (a few seconds, once per container; pin a
-version with `GJALLA_CLI_SPEC=gjalla==X.Y.Z`). The rest is set on the cloud
+with `uv tool install` at the version pinned in `hooks/gjalla.sh` (a few
+seconds, once per container; `GJALLA_CLI_SPEC=gjalla==X.Y.Z` picks another).
+The rest is set on the cloud
 environment, not in this plugin:
 
 1. Network access: Custom, with your gjalla host allowed (`gjalla.io`, or
-   `dev.gjalla.io` for dev). The default Trusted list does not include it.
+   your own host). The default Trusted list does not include it.
 2. Environment variables: `GJALLA_API_KEY` and `GJALLA_API_URL`. The key
    decides the team and the space the sessions land in.
 

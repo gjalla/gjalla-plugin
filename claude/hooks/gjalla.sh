@@ -6,7 +6,8 @@
 # the server in the background (gjalla-install.sh, on Linux/WSL and on native Windows under Git Bash).
 # Cloud sessions (Claude Code on the web, Cowork cloud; CLAUDE_CODE_REMOTE=true): the container starts without the
 # CLI, so `hook session-start` installs it first (uv tool install, about 8 s, once per container). Other hooks never
-# install; they no-op until the CLI is there. Pin a version with GJALLA_CLI_SPEC (default: gjalla, the latest).
+# install; they no-op until the CLI is there. It installs the version pinned below (cli_version); GJALLA_CLI_SPEC
+# overrides the whole pip spec.
 #
 # In a cloud session, session-start also writes ~/.gjalla/plugin-status.json in the background: CLI version, install
 # result, destination host, where the key came from, and HTTP status codes for the ingest policy endpoint with and
@@ -19,6 +20,8 @@
 # Appended, and only when gjalla isn't already on PATH: the user's own gjalla always wins.
 command -v gjalla >/dev/null 2>&1 || PATH="$PATH:$HOME/.local/bin"
 export PATH
+# The CLI release a cloud session installs. Raise it, with the plugin version, when a new CLI is published.
+cli_version="0.11.4"
 remote="${CLAUDE_CODE_REMOTE:-}"
 start=0
 [ "$1" = "hook" ] && [ "$2" = "session-start" ] && start=1
@@ -50,12 +53,13 @@ if ! command -v gjalla >/dev/null 2>&1; then
     if ! mkdir "$lock" 2>/dev/null; then
       install_status="busy"  # another session-start is installing
     else
-      spec="${GJALLA_CLI_SPEC:-gjalla}"
+      spec="${GJALLA_CLI_SPEC:-gjalla==$cli_version}"
       if command -v uv >/dev/null 2>&1; then
         uv tool install -q "$spec" </dev/null >/dev/null 2>&1 || true
       fi
+      # No --break-system-packages: where the system Python is externally managed, the install fails and is reported.
       if ! command -v gjalla >/dev/null 2>&1; then
-        python3 -m pip install -q --user --break-system-packages "$spec" </dev/null >/dev/null 2>&1 || true
+        python3 -m pip install -q --user "$spec" </dev/null >/dev/null 2>&1 || true
       fi
       rmdir "$lock" 2>/dev/null
     fi
