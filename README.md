@@ -107,7 +107,8 @@ Cursor: the CLI does not collect anything for Cursor yet. Its hooks print
   - Claude Code only: the signed-in person's email and account ID, from
     Claude Code's environment variables. With `GJALLA_MANAGED=1` and no email
     variable, the email comes from Claude Code's `.claude.json`;
-  - Codex only: the ChatGPT account ID from the session file. If your team's
+  - Codex only: the ChatGPT account and user IDs from the session file, and
+    the email from Codex's `auth.json` if that user is still signed in. If your team's
     policy lists that account's workspace as collected another way, the CLI
     sends nothing for the session.
 - Does not send: the text of tool results (other than the error excerpt above),
