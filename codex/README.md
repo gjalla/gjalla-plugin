@@ -1,4 +1,4 @@
-# gjalla (Codex CLI)
+# gjalla (Codex and ChatGPT Work)
 
 Observability for your coding agent sessions. The hooks all shell out to
 the `gjalla` CLI; see the [hooks table in the root README](../README.md#the-hooks).
@@ -6,8 +6,9 @@ the `gjalla` CLI; see the [hooks table in the root README](../README.md#the-hook
 The CLI is the collector. For what it reads, uploads and does not upload at
 each hook, see
 [What is sent to gjalla cloud](../README.md#what-is-sent-to-gjalla-cloud).
-Differences for Codex: no context makeup is sent, no signed-in email or
-account ID is sent, and the ChatGPT account ID is sent instead.
+Differences for Codex: no context makeup is sent. The ChatGPT account and
+user IDs recorded in the session are sent, plus the email from Codex's
+`auth.json` if that user is still signed in. No token is sent.
 
 Each hook command first checks that `gjalla` is on `PATH` and exits 0 with no
 output if it is not, so an install without the CLI never shows a hook failure.
@@ -31,7 +32,13 @@ add it here once Codex's actual plugin-schema support is confirmed.
 ```
 pip install gjalla
 gjalla auth login
+codex plugin marketplace add gjalla/gjalla-plugin
+codex plugin add gjalla@gjalla-plugin
 ```
+
+The ChatGPT desktop app shares the CLI's plugins and session files, so this
+also covers ChatGPT Work tasks that run on the computer. Restart the app after
+installing. Work tasks run in the cloud are not collected.
 
 ## Trusting the plugin's hooks
 

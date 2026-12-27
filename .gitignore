@@ -13,6 +13,7 @@ __pycache__/
 *.pem
 gjalla/
 .entire/
-.agents/
+.agents/*
+!.agents/plugins/
 agent/
 skills-lock.json

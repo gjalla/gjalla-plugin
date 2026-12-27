@@ -1,0 +1,19 @@
+{
+  "name": "gjalla-plugin",
+  "interface": {
+    "displayName": "gjalla"
+  },
+  "plugins": [
+    {
+      "name": "gjalla",
+      "source": {
+        "source": "local",
+        "path": "./codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Engineering"
+    }
+  ]
+}
