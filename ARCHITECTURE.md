@@ -9,7 +9,7 @@ The plugin wires agent harness hooks and the MCP server to the `gjalla` CLI, whi
 | `codex/` | Codex plugin manifest and `hooks/hooks.json` (hooks need trusting via `/hooks`) | `gjalla` CLI |
 | `cursor/` | Cursor plugin manifest and hooks; hooks currently no-op (no transcript parser) | `gjalla` CLI |
 | `openclaw/` | README only; no hook surface | none |
-| `.claude-plugin/`, `.cursor-plugin/` | Marketplace manifests | harness marketplaces |
+| `.claude-plugin/`, `.agents/plugins/` (Codex), `.cursor-plugin/` | Marketplace manifests | harness marketplaces |
 | `server.json` | MCP registry entry for the `gjalla` PyPI package | MCP registry |
 | `scripts/` | `check-hooks.sh` (collector commands identical across harnesses), `check-mcp-env-test.sh`, `probe-host-test.sh`, `install-cli-test.sh` and their tests | CI |
 | `.github/workflows/check-hooks.yml` | Runs the scripts above on pull requests | none |
